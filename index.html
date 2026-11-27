@@ -1150,7 +1150,9 @@ async function writeToDir(name,blob){
 $('dirBtn').onclick=async e=>{e.currentTarget.blur();
   if(!dirH){ if(!await pickDir()) return dirUI() }
   else if(!dirOK){ if(!await ensureDir()) return }
-  if(isScriptDir(dirH)&&!target()){ dirUI(); return }
+  if(isScriptDir(dirH)&&!target()){ $('dirInfo').textContent='지금은 다른 대본 폴더('+dirH.name+')에 연결돼 있어요. 바탕화면 › 수업용 AI › 콘텐츠 폴더를 골라 주세요.';
+    if(!await pickDir()) return dirUI();
+    if(isScriptDir(dirH)&&!target()){ dirUI(); return } }
   const ok=await createSub(); await refreshDir();
   if(ok) $('dirInfo').textContent='‘'+folderName()+'’ 폴더를 만들었어요. 녹화가 끝나면 여기에 자동 저장돼요.';
 };
