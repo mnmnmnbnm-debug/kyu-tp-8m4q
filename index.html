@@ -1127,7 +1127,7 @@ function dirUI(){
 }
 async function pickDir(){
   try{const h=await window.showDirectoryPicker({id:'kyu-content',mode:'readwrite',startIn:'desktop'}); dirH=h; dirOK=true; await idbSet(h); return true}
-  catch(e){ if(e&&e.name==='SecurityError') $('dirInfo').textContent='이 화면에서는 폴더 저장이 막혀 있어요. 바탕화면 파일이나 웹 버전에서 써 주세요.'; return false }
+  catch(e){ if(e&&e.name==='SecurityError') $('dirInfo').textContent='폴더 창을 못 열었어요. ‘상위 폴더 바꾸기’ 버튼을 한 번 더 눌러 주세요.'; else if(e&&e.name!=='AbortError') $('dirInfo').textContent='폴더 창 오류: '+(e.message||e.name); return false }
 }
 async function ensureDir(){
   if(!dirH) return false;
@@ -1148,6 +1148,7 @@ async function writeToDir(name,blob){
     return (sub===dirH?'':dirH.name+'/')+sub.name+'/'+name}catch(e){console.warn(e); return null}
 }
 $('dirBtn').onclick=async e=>{e.currentTarget.blur();
+  if(dirH&&isScriptDir(dirH)&&!target()){ $('dirInfo').textContent='바탕화면 › 수업용 AI › 콘텐츠 폴더를 골라 주세요.'; if(!await pickDir()) return; }
   if(!dirH){ if(!await pickDir()) return dirUI() }
   else if(!dirOK){ if(!await ensureDir()) return }
   if(isScriptDir(dirH)&&!target()){ $('dirInfo').textContent='지금은 다른 대본 폴더('+dirH.name+')에 연결돼 있어요. 바탕화면 › 수업용 AI › 콘텐츠 폴더를 골라 주세요.';
