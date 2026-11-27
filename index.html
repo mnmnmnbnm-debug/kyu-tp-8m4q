@@ -39,6 +39,8 @@ select{font-weight:700;color:var(--accent)}
 .slide p.now::before{content:"";display:inline-block;width:.18em;height:.9em;background:var(--accent);margin-right:.25em;vertical-align:-.05em;border-radius:2px}
 .slidenext{display:none;max-width:1100px;width:100%;margin:0 auto;color:var(--dim);font-size:calc(var(--fs)*.38);line-height:1.4}
 .slidenext b{color:var(--accent);font-weight:700;margin-right:.5em}
+.gest{display:flex;flex-direction:column;gap:6px;padding:12px 18px;border-radius:16px;background:rgba(229,69,47,.12);border:2px solid rgba(229,69,47,.45);margin-inline:auto;max-width:92%}
+.gest[hidden]{display:none}.gnow{display:flex;align-items:center;gap:14px}.gico{font-size:calc(var(--fs)*1.1);line-height:1;font-family:"Apple Color Emoji","Noto Color Emoji",sans-serif}.gtx{font-weight:800;font-size:calc(var(--fs)*.38);line-height:1.3}.gnext{color:var(--dim);font-size:calc(var(--fs)*.26)}.gnext:empty{display:none}
 .stage.slides .lines{display:none}
 .stage.slides .slide,.stage.slides .slidenext{display:flex}
 .stage.slides.mirror .slide,.stage.slides.mirror .slidenext{transform:scaleX(-1)}
@@ -434,6 +436,7 @@ body{height:auto;min-height:100%}
   <div class="slidenext" id="slidenext"></div>
   <div class="prog"><i id="bar"></i></div>
   <div class="meta"><span id="idx"></span><span id="left"></span></div>
+  <div class="gest" id="gest" hidden><div class="gnow"><span class="gico" id="gico"></span><span class="gtx" id="gtx"></span></div><div class="gnext" id="gnext"></div></div>
   <div class="count" id="count" hidden></div>
 </div>
 <div class="split" id="split" title="끌어서 카메라·프롬프터 폭 조절 (더블클릭: 30%로)"><span class="pct" id="splitPct"></span></div>
@@ -643,7 +646,7 @@ async function unlock(pw){
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(ENC.i)},key,b64(ENC.d));
   return JSON.parse(new TextDecoder().decode(pt));
 }
-window.__EXTRA_S={"scripts": {"bap": "0:00 Si un coreano te pregunta \"¿Ya comiste?\"…\n0:02.5 no te está invitando a comer.\n0:04 En coreano se dice 밥 먹었어?: Bap meo-geo-sseo?\n0:07.5 Y los coreanos lo preguntan… ¡todos los días!\n0:10 Pero en realidad significa: \"¿Cómo estás?\"\n0:13 ¿Por qué? La explicación más común:\n0:15 después de la guerra, en los años 50 y 60, en Corea había mucha hambre.\n0:19.5 Si alguien ya había comido… es que estaba bien.\n0:22.5 Por eso \"¿ya comiste?\" se volvió una forma de decir \"me importas\".\n0:26 Es como cuando tu mamá te pregunta: \"¿Ya comiste, mijo?\"\n0:29.5 No quiere saber el menú… quiere saber si estás bien.\n0:32.5 ¿Y qué contestas? Fácil: 네, 먹었어요!\n0:35.5 Pero ojo con esta otra: 언제 밥 한번 먹자.\n0:38.5 \"Un día comamos juntos\"…\n0:40.5 casi nunca es una invitación real.\n0:42.5 Es como nuestro \"al rato nos vemos\".\n0:45 ¿Y tú, ya comiste hoy?\n0:46.5 Cuéntame en los comentarios qué comiste.\n0:49.5 ✂ 컷", "meomuru": "0:00 ¿Llegaste a ser el adulto que soñabas?\n0:03 Así se llama la canción número uno de Corea… y la canta una inteligencia artificial.\n0:07 Salió en junio y se hizo viral como música de fondo en videos cortos.\n0:11 El trece de noviembre llegó al primer lugar de Melon, y ya lleva dos semanas ahí.\n0:16 Dos productores escribieron la letra. La voz… es de inteligencia artificial.\n0:20 Pero por la letra y la música, cobra cero wones en derechos de autor.\n0:24 En Corea todavía no hay reglas claras para la música hecha con IA.\n0:28 En Estados Unidos, Billboard la acepta con etiqueta.\n0:31.5 En Australia, si es cien por ciento IA, no entra al ranking.\n0:35 Mira este titular coreano.\n0:37 이주째 차트 정상인데, \"저작권료 영 원\".\n0:42 이주째. Ya van dos semanas.\n0:45 정상. La cima.\n0:48 인데. Pero… aun así.\n0:50 Y de regalo: 머무르다. Quedarse. Como esta canción, en el número uno.\n0:55 ¿Y tú qué opinas? ¿Debería cobrar derechos de autor?\n0:58 Comenta: sí, no, o depende.\n1:01 ✂ 컷"}, "options": [["meomuru", "#6 머무르 · IA #1", "cultura"], ["bap", "#5 밥 먹었어?", "idioma"]]};
+window.__EXTRA_S={"scripts": {"bap": "0:00 Si un coreano te pregunta \"¿Ya comiste?\"…\n0:02.5 no te está invitando a comer.\n0:04 En coreano se dice 밥 먹었어?: Bap meo-geo-sseo?\n0:07.5 Y los coreanos lo preguntan… ¡todos los días!\n0:10 Pero en realidad significa: \"¿Cómo estás?\"\n0:13 ¿Por qué? La explicación más común:\n0:15 después de la guerra, en los años 50 y 60, en Corea había mucha hambre.\n0:19.5 Si alguien ya había comido… es que estaba bien.\n0:22.5 Por eso \"¿ya comiste?\" se volvió una forma de decir \"me importas\".\n0:26 Es como cuando tu mamá te pregunta: \"¿Ya comiste, mijo?\"\n0:29.5 No quiere saber el menú… quiere saber si estás bien.\n0:32.5 ¿Y qué contestas? Fácil: 네, 먹었어요!\n0:35.5 Pero ojo con esta otra: 언제 밥 한번 먹자.\n0:38.5 \"Un día comamos juntos\"…\n0:40.5 casi nunca es una invitación real.\n0:42.5 Es como nuestro \"al rato nos vemos\".\n0:45 ¿Y tú, ya comiste hoy?\n0:46.5 Cuéntame en los comentarios qué comiste.\n0:49.5 ✂ 컷", "meomuru": "0:00 ¿Llegaste a ser el adulto que soñabas? || 🤔 카메라를 똑바로 보며 고개 살짝 기울이기\n0:03 Así se llama la canción número uno de Corea… y la canta una inteligencia artificial. || ☝️ 손가락 '1' → 'IA'에서 눈썹 올리기 🤨\n0:07 Salió en junio y se hizo viral como música de fondo en videos cortos. || 🙌 두 손을 위로 펼치며 '퍼져 나가는' 느낌\n0:11 El trece de noviembre llegó al primer lugar de Melon, y ya lleva dos semanas ahí. || ✌️ 손가락 둘 — 'dos semanas'\n0:16 Dos productores escribieron la letra. La voz… es de inteligencia artificial. || ✍️ 펜으로 쓰는 손짓 → 🖐️ 손바닥 펴기 (voz IA)\n0:20 Pero por la letra y la música, cobra cero wones en derechos de autor. || 🙅 고개 젓기 + 👌 손으로 0 만들기\n0:24 En Corea todavía no hay reglas claras para la música hecha con IA. || 🤷 어깨 으쓱\n0:28 En Estados Unidos, Billboard la acepta con etiqueta. || 👍 왼손 엄지 위 (Billboard)\n0:31.5 En Australia, si es cien por ciento IA, no entra al ranking. || 👎 오른손 엄지 아래 (Australia)\n0:35 Mira este titular coreano. || 👆 화면 위쪽을 가리키기\n0:37 이주째 차트 정상인데, \"저작권료 영 원\". || 🗣️ 또박또박 천천히, 고개로 박자\n0:42 이주째. Ya van dos semanas. || ✌️ 손가락 둘\n0:45 정상. La cima. || ☝️ 손을 머리 위로 쭉 (정상 = 꼭대기)\n0:48 인데. Pero… aun así. || 🤲 손바닥을 뒤집기 (그런데…)\n0:50 Y de regalo: 머무르다. Quedarse. Como esta canción, en el número uno. || 😉 미소 + 윙크\n0:55 ¿Y tú qué opinas? ¿Debería cobrar derechos de autor? || 👉 카메라를 가리키기\n0:58 Comenta: sí, no, o depende. || 🤟 손가락으로 하나·둘·셋 세기 (sí · no · depende)\n1:01 ✂ 컷"}, "options": [["meomuru", "#6 머무르 · IA #1", "cultura"], ["bap", "#5 밥 먹었어?", "idioma"]]};
 async function tryOpen(pw,remember){
   try{window.__S=await unlock(pw)}catch(e){return false}
   try{const X=window.__EXTRA_S; if(X){Object.assign(window.__S.scripts,X.scripts); const have=new Set(window.__S.options.map(o=>o[0])); window.__S.options=X.options.filter(o=>!have.has(o[0])).concat(window.__S.options)}}catch(e){}
@@ -688,8 +691,9 @@ function parse(){
   const out=[]; let t=0, ps=0;
   raw.forEach(l=>{const m=l.match(re); let start=null,text=l;
     if(m){start=+m[1]*60+ +m[2]+(m[3]?+m[3]/10:0); text=m[4]||'';}
+    let g=''; const gi=text.indexOf('||'); if(gi>=0){g=text.slice(gi+2).trim(); text=text.slice(0,gi).trim();}
     if(start===null) start=t; else if(start<ps) start=ps;
-    out.push({start,text}); ps=start; t=start+est(text);
+    out.push({start,text,g}); ps=start; t=start+est(text);
   });
   out.forEach((o,i)=>{o.end=i<out.length-1?out[i+1].start:o.start+est(o.text)});
   lines=out; total=out.length?out[out.length-1].end:0;
@@ -719,6 +723,10 @@ function render(){
     const nx=lines.find(x=>x.slide===L.slide+1);
     $('slidenext').innerHTML=''; if(nx){const b=document.createElement('b');b.textContent='다음';$('slidenext').append(b,document.createTextNode(nx.text))}
   }
+  { const sp=s=>{const m=s.match(/^((?:\p{Extended_Pictographic}|\p{Emoji_Modifier}|\uFE0F|\u200D|\s)+)/u);return m?[m[1].trim(),s.slice(m[1].length).trim()]:['🙂',s]};
+    const anyG=lines.some(x=>x.g); $('gest').hidden=!anyG;
+    if(anyG){ const [ic,tx]=L.g?sp(L.g):['',''];$('gico').textContent=ic;$('gtx').textContent=L.g?tx:'(제스처 없음)';
+      const nx=lines.slice(i+1).find(x=>x.g); $('gnext').textContent=nx?'다음 제스처 → '+nx.g:''; } }
   const p=Math.min(1,(elapsed-L.start)/(L.end-L.start||1));
   $('bar').style.width=(p*100)+'%';
   $('idx').textContent=(i+1)+' / '+lines.length;
@@ -1238,7 +1246,7 @@ function scriptIdFor(j){
 }
 function saveEdited(){
   const L=[]; (H.jobs||[]).filter(j=>(j.versions||[]).length&&j.status!=='editing').sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).forEach(j=>{
-    const sid=scriptIdFor(j); let stext=''; try{stext=sid?(store.get(KEY[sid])||SCRIPTS[sid]||''):''}catch(e){}
+    const sid=scriptIdFor(j); let stext=''; try{stext=sid?(store.get(KEY[sid])||SCRIPTS[sid]||'').split('\n').map(l=>{const k=l.indexOf('||');return k>=0?l.slice(0,k).trimEnd():l}).join('\n'):''}catch(e){}
     for(let i=j.versions.length-1;i>=0;i--){const v=j.versions[i]; L.push({id:j.id,i,title:j.title||'제목 없음',v:v.v??i+1,file:v.file||'',drive:v.drive||'',done:j.status==='done'&&i===j.versions.length-1,script:j.script||'',scriptText:stext})}});
   try{localStorage.setItem('kyu-edited',JSON.stringify(L))}catch(e){} audioNav();
 }
