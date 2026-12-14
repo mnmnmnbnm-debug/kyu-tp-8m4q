@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><body>relay2<script>
+(async()=>{const p=new URLSearchParams(location.search);const o=p.get('o');const fs=JSON.parse(p.get('j'));const out=[];
+try{for(const [n,f] of fs){const r=await fetch(f);out.push({name:n,blob:await r.blob()});document.body.textContent='got '+out.length;}
+(window.opener||window.parent).postMessage({kyu:2,files:out},o);document.body.textContent='sent '+out.length;}
+catch(e){(window.opener||window.parent).postMessage({kyu:2,err:String(e)},o);}})();
+</script>
